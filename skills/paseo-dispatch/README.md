@@ -16,6 +16,8 @@ For a task that is bigger, or part of a split settled in the main conversation, 
 | Retry              | One round                      | None; parent takes it back |
 | Parallel tasks     | Many                           | One                       |
 
+For a side-by-side comparison with `paseo-delegate` and guidance on which to pick, see [SKILLS.md](../../SKILLS.md).
+
 ## Usage
 
 ```

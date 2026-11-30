@@ -15,6 +15,8 @@ It differs from the other paseo skills:
 | `paseo-advisor`  | Get a second opinion from one agent; no edits               |
 | `paseo-committee` | Two agents analyze in parallel and produce a plan            |
 
+For a side-by-side comparison with `paseo-dispatch` and guidance on which to pick, see [SKILLS.md](SKILLS.md).
+
 ## Usage
 
 ```

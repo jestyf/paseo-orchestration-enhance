@@ -16,6 +16,8 @@
 | 重试               | 一轮                       | 无，父 agent 收回自己做      |
 | 并行任务数         | 多个                       | 一个                        |
 
+与 `paseo-delegate` 的详细对比和选择方法见 [SKILLS.zh-CN.md](../../SKILLS.zh-CN.md)。
+
 ## 用法
 
 ```

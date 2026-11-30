@@ -15,6 +15,8 @@
 | `paseo-advisor`  | 找一个 agent 给第二意见，不动手               |
 | `paseo-committee` | 两个 agent 并行分析，产出计划                 |
 
+与 `paseo-dispatch` 的详细对比和选择方法见 [SKILLS.zh-CN.md](SKILLS.zh-CN.md)。
+
 ## 用法
 
 ```
