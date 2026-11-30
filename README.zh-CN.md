@@ -20,7 +20,7 @@
 克隆仓库，把每个 skill 目录复制或软链接到你的 agent 会读取的 skills 目录。
 
 ```bash
-git clone <repository-url> paseo-orchestration-enhance
+git clone https://github.com/jestyf/paseo-orchestration-enhance.git paseo-orchestration-enhance
 cd paseo-orchestration-enhance
 ```
 

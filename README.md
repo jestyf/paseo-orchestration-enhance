@@ -20,7 +20,7 @@ See [SKILLS.md](SKILLS.md) for a side-by-side comparison and which to pick.
 Clone the repository and copy or symlink each skill directory into a skills directory your agent reads.
 
 ```bash
-git clone <repository-url> paseo-orchestration-enhance
+git clone https://github.com/jestyf/paseo-orchestration-enhance.git paseo-orchestration-enhance
 cd paseo-orchestration-enhance
 ```
 
