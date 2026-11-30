@@ -1,5 +1,6 @@
 # paseo-orchestration-enhance
 
+[中文说明](README.zh-CN.md) | English
 Three skills that make Paseo orchestration faster to use: name an agent once and call it by name, hand small tasks over without ceremony, and run a settled task split across parallel subagents with controlled context.
 
 ## Skills

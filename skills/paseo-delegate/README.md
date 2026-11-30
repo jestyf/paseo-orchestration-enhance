@@ -1,5 +1,6 @@
 # paseo-delegate
 
+[中文说明](README.zh-CN.md) | English
 Delegate already-split independent development tasks to Paseo subagents. Writes shared context, design and per-task documents first, then launches one subagent per task in parallel with controlled context. The parent agent keeps ownership of the overall task and verifies and integrates the results.
 
 ## When to use

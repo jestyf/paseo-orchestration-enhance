@@ -1,5 +1,6 @@
 # paseo-dispatch
 
+[English](README.md) | 中文说明
 把一个小的、自包含的任务直接派给 Paseo subagent，只带一段简短的内联 briefing。不写文档、不用确认、不重试。父 agent 验收结果并汇报。
 
 ## 什么时候用

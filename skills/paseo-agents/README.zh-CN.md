@@ -1,5 +1,6 @@
 # paseo-agents
 
+[English](README.md) | 中文说明
 列出 Paseo 里接入的 provider、模型和 agent profile，从命令行保存 profile，并能针对某类工作推荐合适的 provider、模型、thinking 等级和 mode。
 
 profile 存在 `~/.paseo/config.json` 的 `daemon.agentProfiles` 下。Paseo 没有提供写 profile 的 CLI 或 MCP 工具，这个 skill 直接编辑该文件并 reload daemon。

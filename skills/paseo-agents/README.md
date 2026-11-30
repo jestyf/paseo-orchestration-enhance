@@ -1,5 +1,6 @@
 # paseo-agents
 
+[中文说明](README.zh-CN.md) | English
 List the providers, models and agent profiles Paseo has, save profiles from the command line, and get a recommendation for which provider, model, thinking level and mode fits a kind of work.
 
 Profiles live in `~/.paseo/config.json` under `daemon.agentProfiles`. Paseo offers no CLI or MCP tool for writing them; this skill edits that file and reloads the daemon.

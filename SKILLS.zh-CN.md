@@ -1,5 +1,6 @@
 # 三个 skill 的使用场景
 
+[English](SKILLS.md) | 中文说明
 本仓库提供三个 Paseo skill。paseo-delegate 和 paseo-dispatch 把工作交给 subagent，都由父 agent 保留所有权、验收结果并汇报，区别在于任务的规模和委派前的准备方式。paseo-agents 管理 agent profile，为前两者提供可按名字调用的 agent。
 
 ## 一句话区分

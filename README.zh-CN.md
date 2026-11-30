@@ -1,5 +1,6 @@
 # paseo-orchestration-enhance
 
+[English](README.md) | 中文说明
 三个让 Paseo 编排更好用的 skill：agent 配置一次按名字调用，小任务不用仪式直接派出去，已拆分的任务用受控上下文并行交给多个 subagent。
 
 ## 三个 skill

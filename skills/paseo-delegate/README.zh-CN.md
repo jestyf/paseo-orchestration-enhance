@@ -1,5 +1,6 @@
 # paseo-delegate
 
+[English](README.md) | 中文说明
 把已经拆分好的独立开发任务委派给 Paseo subagent。先写共享上下文、设计文档和每任务一份的独立文档，再为每个任务并行启动一个 subagent，并控制传给它的上下文。父 agent 保留对整体任务的所有权，负责验收和整合。
 
 ## 什么时候用

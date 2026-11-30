@@ -1,5 +1,6 @@
 # When to use which skill
 
+[中文说明](SKILLS.zh-CN.md) | English
 This repository provides three Paseo skills. paseo-delegate and paseo-dispatch hand work to subagents; in both, the parent agent keeps ownership, verifies the result and reports, and they differ in task size and in how much preparation precedes the handoff. paseo-agents manages agent profiles, which the other two call by name.
 
 ## In one sentence

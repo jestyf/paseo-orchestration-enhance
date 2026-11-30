@@ -1,5 +1,6 @@
 # paseo-dispatch
 
+[中文说明](README.zh-CN.md) | English
 Send one small, self-contained task to a Paseo subagent with a short inline briefing. No documents, no confirmation, no retry. The parent agent verifies the result and reports.
 
 ## When to use
