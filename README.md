@@ -1,14 +1,15 @@
 # paseo-orchestration-enhance
 
 [中文说明](README.zh-CN.md) | English
+
 Three skills that make Paseo orchestration faster to use: name an agent once and call it by name, hand small tasks over without ceremony, and run a settled task split across parallel subagents with controlled context.
 
 ## Skills
 
-| Skill          | What it does                                                                         |
-| -------------- | ------------------------------------------------------------------------------------ |
-| `paseo-agents` | List providers, models and profiles; save profiles; recommend a model for a kind of work |
-| `paseo-dispatch` | Send one small task to a subagent with an inline briefing. No documents, no confirmation |
+| Skill            | What it does                                                                                          |
+| ----------------- | ----------------------------------------------------------------------------------------------------- |
+| `paseo-agents`   | List providers, models and profiles; save profiles; recommend a model for a kind of work              |
+| `paseo-dispatch` | Send one small task to a subagent with an inline briefing. No documents, no confirmation               |
 | `paseo-delegate` | Send a settled split of development tasks to parallel subagents. Documents first, confirm, then launch |
 
 Typical order: set up profiles with `paseo-agents`, then call them by name from `paseo-dispatch` or `paseo-delegate`.
@@ -51,22 +52,24 @@ To verify, ask the agent to list its skills, or run:
 ## Quick start
 
 ```
-/paseo-agents recommend 项目分析
+/paseo-agents recommend project analysis
 ```
 
 Proposes 3–4 provider/model combinations with a thinking level and a mode. You pick one; it is saved as a profile.
 
 ```
-/paseo-dispatch 使用 reviewer agent 检查 src/auth 的改动有没有问题
+/paseo-dispatch use reviewer agent for: check the src/auth changes for problems
 ```
 
 Sends one small task to the `reviewer` profile with a short briefing.
 
 ```
-/paseo-delegate --worktree 使用 codex-worker 完成登录模块，使用 reviewer 完成注册模块
+/paseo-delegate --worktree use codex-worker for login module, use reviewer for signup module
 ```
 
-Writes shared context, design and one document per task, shows a dispatch table, then launches both on confirmation. Plain words work too: "登录模块交给 codex-worker，注册模块用 reviewer，各自开 worktree".
+Writes shared context, design and one document per task, shows a dispatch table, then launches both on confirmation. Plain words work too: "give the login module to codex-worker and the signup module to reviewer, each in its own worktree".
+
+The skills accept Chinese and English syntax alike; see each skill's SKILL.md for both spellings.
 
 ## Requirements
 

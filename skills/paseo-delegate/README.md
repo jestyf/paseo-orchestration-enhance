@@ -1,7 +1,10 @@
 # paseo-delegate
 
 [中文说明](README.zh-CN.md) | English
+
 Delegate already-split independent development tasks to Paseo subagents. Writes shared context, design and per-task documents first, then launches one subagent per task in parallel with controlled context. The parent agent keeps ownership of the overall task and verifies and integrates the results.
+
+For a side-by-side comparison with the other two skills and guidance on which to pick, see [SKILLS.md](../../SKILLS.md).
 
 ## When to use
 
@@ -16,37 +19,37 @@ It differs from the other paseo skills:
 | `paseo-advisor`  | Get a second opinion from one agent; no edits               |
 | `paseo-committee` | Two agents analyze in parallel and produce a plan            |
 
-For a side-by-side comparison with the other two skills and guidance on which to pick, see [SKILLS.md](../../SKILLS.md).
-
 ## Usage
 
 ```
-/paseo-delegate [--yes] [--worktree] <agent spec> <task>[，<agent spec> <task>…]
+/paseo-delegate [--yes] [--worktree] <agent spec> <task>[, <agent spec> <task>…]
 ```
 
-Separate multiple assignments with `，`, `;`, `；` or a newline.
+Separate multiple assignments with a comma, a semicolon or a newline.
 
 | Argument                  | Meaning                                                       |
 | ------------------------- | ------------------------------------------------------------- |
 | `--yes`                   | Skip confirmation and launch once the documents are written   |
 | `--worktree`              | One worktree workspace per task instead of the current one    |
-| `使用 X agent 完成 T`       | Task T runs on the profile named X                            |
-| `使用 X 的 M 模型 完成 T`   | Task T runs on provider X, model M                            |
-| `完成任务 T`               | No agent named; pick the profile whose notes fit the task     |
+| `use X agent for T`       | Task T runs on the profile named X                            |
+| `use X model M for T`     | Task T runs on provider X, model M                            |
+| `do task T`               | No agent named; pick the profile whose notes fit the task     |
 
 Example:
 
 ```
-/paseo-delegate --worktree 使用 codex agent 完成登录模块，使用 claude 的 opus 模型 完成注册模块
+/paseo-delegate --worktree use codex agent for login module, use claude opus model for signup module
 ```
 
 ### Natural language
 
 The arguments are shorthand. The same request in plain words works too:
 
-> 把登录模块交给 codex，注册模块用 claude 的 opus，各自开 worktree，不用确认直接开始。
+> Give the login module to codex and the signup module to claude's opus, each in its own worktree, and start without confirmation.
 
 Ambiguous wording makes the skill ask first. Natural language does not change the default: the dispatch table is still shown and waits for confirmation unless the user clearly said to skip it.
+
+See the repository [README.md](../../README.md) for installation.
 
 ## How it works
 
@@ -73,8 +76,6 @@ Ambiguous wording makes the skill ask first. Natural language does not change th
 Each task document contains: Objective, Background, Design, Interfaces (frozen), References, Scope (In / Out), Workflow, Deliverables, Acceptance and Report back.
 
 A subagent reads `shared/` plus its own task document and nothing else.
-
-See the repository [README.md](../../README.md) for installation.
 
 ## Requirements
 

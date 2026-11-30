@@ -1,7 +1,10 @@
 # paseo-dispatch
 
 [中文说明](README.zh-CN.md) | English
+
 Send one small, self-contained task to a Paseo subagent with a short inline briefing. No documents, no confirmation, no retry. The parent agent verifies the result and reports.
+
+For a side-by-side comparison with the other two skills and guidance on which to pick, see [SKILLS.md](../../SKILLS.md).
 
 ## When to use
 
@@ -17,34 +20,34 @@ For a task that is bigger, or part of a split settled in the main conversation, 
 | Retry              | One round                      | None; parent takes it back |
 | Parallel tasks     | Many                           | One                       |
 
-For a side-by-side comparison with the other two skills and guidance on which to pick, see [SKILLS.md](../../SKILLS.md).
-
 ## Usage
 
 ```
 /paseo-dispatch [--worktree] <agent spec> <task>
 ```
 
-| Argument                  | Meaning                                                   |
-| ------------------------- | --------------------------------------------------------- |
-| `--worktree`              | Run in a new worktree workspace; only when edits may collide |
-| `使用 X agent 完成 T`       | Task T runs on the profile named X                        |
-| `使用 X 的 M 模型 完成 T`   | Task T runs on provider X, model M                        |
-| `完成任务 T`               | No agent named; pick the profile whose notes fit the task |
+| Argument                | Meaning                                                   |
+| ----------------------- | --------------------------------------------------------- |
+| `--worktree`            | Run in a new worktree workspace; only when edits may collide |
+| `use X agent for T`     | Task T runs on the profile named X                        |
+| `use X model M for T`   | Task T runs on provider X, model M                        |
+| `do task T`             | No agent named; pick the profile whose notes fit the task |
 
 Example:
 
 ```
-/paseo-dispatch 使用 codex agent 把 utils/format.ts 里的日期格式化补上单测
+/paseo-dispatch use codex agent for: add unit tests for the date formatter in utils/format.ts
 ```
 
 ### Natural language
 
 Plain words work the same way:
 
-> 把这个小修直接派给 codex
+> Dispatch this small fix to codex.
 
-Dispatch never confirms, so "不用确认" changes nothing. Ambiguous wording still makes the skill ask first.
+Dispatch never confirms, so "no confirmation needed" changes nothing. Ambiguous wording still makes the skill ask first.
+
+See the repository [README.md](../../README.md) for installation.
 
 ## How it works
 
@@ -52,8 +55,6 @@ Dispatch never confirms, so "不用确认" changes nothing. Ambiguous wording st
 2. **Brief.** Write a briefing under 20 lines inline: Task, Files, Scope, Done when, Report back. If it does not fit, the task is not small and the skill suggests `paseo-delegate`.
 3. **Launch.** One subagent, titled `[Dispatch] <task>`, in the current workspace. The parent waits for the notification; no polling.
 4. **Verify and report.** The parent reads the diff and reruns the relevant build or tests. One attempt only; on failure the parent takes the task back. Then it archives the subagent and reports the result and any problem met.
-
-See the repository [README.md](../../README.md) for installation.
 
 ## Requirements
 

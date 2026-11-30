@@ -55,7 +55,7 @@ Read the **paseo** skill. Call `list_providers` and `list_profiles` before any c
 
 Options for `add` and `update`: `--mode <id>`, `--thinking <id>`, `--option <key>=<value>`, `--notes "<text>"`.
 
-Plain words map to the same commands. "有哪些模型" → `list`. "codex 有哪些模型" → `models codex`. "我需要一个用于项目分析的 profile，帮我分析并配置" → `recommend 项目分析`. "加一个 profile 用 codex 的 luna" → `add`. When the request is ambiguous, ask.
+Plain words map to the same commands, in Chinese or English. "有哪些模型" or "which models are available" → `list`. "codex 有哪些模型" or "show codex models" → `models codex`. "我需要一个用于项目分析的 profile，帮我分析并配置" or "I need a profile for project analysis, recommend and configure one" → `recommend 项目分析`. "加一个 profile 用 codex 的 luna" or "add a profile on codex luna" → `add`. When the request is ambiguous, ask.
 
 ## list
 
@@ -111,7 +111,7 @@ When a provider has no read-only mode, use its default mode and mark the candida
 Example shape. Replace every row with candidates from the current catalog.
 
 ```text
-Need: 项目分析  →  strong reasoning, read-only
+Need: project analysis  →  strong reasoning, read-only
 
   A. antigravity / gemini-4-carbon    thinking high   mode plan    source: model knowledge
      Strong reasoning tier.

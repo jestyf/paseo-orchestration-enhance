@@ -1,6 +1,7 @@
 # When to use which skill
 
 [中文说明](SKILLS.zh-CN.md) | English
+
 This repository provides three Paseo skills. paseo-delegate and paseo-dispatch hand work to subagents; in both, the parent agent keeps ownership, verifies the result and reports, and they differ in task size and in how much preparation precedes the handoff. paseo-agents manages agent profiles, which the other two call by name.
 
 ## In one sentence
@@ -37,7 +38,7 @@ All three hold: one sentence describes it, one agent can finish it alone, and no
 Example:
 
 ```
-/paseo-dispatch 使用 codex agent 把 utils/format.ts 里的日期格式化补上单测
+/paseo-dispatch use codex agent for: add unit tests for the date formatter in utils/format.ts
 ```
 
 ## Use paseo-delegate when
@@ -53,7 +54,7 @@ The main conversation has settled the overall design, the task split, the interf
 Example:
 
 ```
-/paseo-delegate --worktree 使用 codex agent 完成登录模块，使用 claude 的 opus 模型 完成注册模块
+/paseo-delegate --worktree use codex agent for login module, use claude opus model for signup module
 ```
 
 ## Use paseo-agents when
@@ -61,7 +62,7 @@ Example:
 Prepare a callable agent before delegating.
 
 - See which providers are connected and which models are available
-- Name a provider/model pair so `使用 xxx agent 完成任务` refers to it later
+- Name a provider/model pair so later commands can refer to it by name
 - Describe a kind of work, such as "project analysis" or "mechanical tasks", and let the skill recommend a model, then write it after confirmation
 - Change the thinking level, mode or notes of a saved profile
 - Give every profile clear notes, because delegate and dispatch select by notes when no agent is named
@@ -70,7 +71,7 @@ Example:
 
 ```
 /paseo-agents list
-/paseo-agents recommend 项目分析
+/paseo-agents recommend project analysis
 /paseo-agents add fast codex gpt-6-luna --thinking medium --notes "Mechanical tasks, cheap and fast"
 ```
 

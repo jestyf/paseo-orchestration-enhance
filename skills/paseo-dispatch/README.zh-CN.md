@@ -28,9 +28,9 @@
 | 参数                       | 作用                                       |
 | -------------------------- | ------------------------------------------ |
 | `--worktree`               | 在新 worktree 里跑，仅在改动可能冲突时用   |
-| `使用 X agent 完成 T`       | 任务 T 用名为 X 的 agent profile           |
-| `使用 X 的 M 模型 完成 T`   | 任务 T 用 X provider 的 M 模型             |
-| `完成任务 T`               | 不指定 agent，按任务性质挑最合适的 profile |
+| `使用 X agent 完成 T` / `use X agent for T` | 任务 T 用名为 X 的 agent profile           |
+| `使用 X 的 M 模型 完成 T` / `use X model M for T` | 任务 T 用 X provider 的 M 模型             |
+| `完成任务 T` / `do task T` | 不指定 agent，按任务性质挑最合适的 profile |
 
 示例：
 
@@ -40,7 +40,7 @@
 
 ### 自然语言
 
-自然语言同样可以：
+中文和英文写法是同一套语法。自然语言同样可以：
 
 > 把这个小修直接派给 codex
 

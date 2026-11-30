@@ -26,13 +26,15 @@ Read the **paseo** skill. Call `list_profiles` before choosing the agent. Do not
 | Argument            | Meaning                                                                                                   |
 | ------------------- | --------------------------------------------------------------------------------------------------------- |
 | `--worktree`        | Run in a new worktree workspace instead of the current one. Use it only when parallel edits may collide.    |
-| `使用 X agent 完成 T` | Task T runs on the profile named X. Materialize it into `create_agent` as described by the paseo skill.     |
-| `使用 X 的 M 模型 完成 T` | Task T runs on `provider: "X/M"`. Confirm the model and mode with `inspect_provider` before launch. |
-| `完成任务 T`           | No agent named. Pick the profile whose `notes` fit the task. There is no default profile. If none fits, use provider discovery and tell the user. |
+| `使用 X agent 完成 T` / `use X agent for T` | Task T runs on the profile named X. Materialize it into `create_agent` as described by the paseo skill. |
+| `使用 X 的 M 模型 完成 T` / `use X model M for T` | Task T runs on `provider: "X/M"`. Confirm the model and mode with `inspect_provider` before launch. |
+| `完成任务 T` / `do task T`       | No agent named. Pick the profile whose `notes` fit the task. There is no default profile. If none fits, use provider discovery and tell the user. |
+
+Both spellings, Chinese and English, are the same syntax.
 
 Profiles come from `list_profiles`. Create one with the **paseo-agents** skill when none fits the work.
 
-The arguments are shorthand. The same request in plain words works too: "把这个小修直接派给 codex，不用确认" means profile `codex`, no confirmation. When a wording is ambiguous, ask; do not guess. Dispatch never confirms by default, so "不用确认" changes nothing.
+The arguments are shorthand. The same request in plain words works too, in Chinese or English: "把这个小修直接派给 codex，不用确认" or "dispatch this small fix to codex" means profile `codex`, no confirmation. When a wording is ambiguous, ask; do not guess. Dispatch never confirms by default, so "不用确认" or "no confirmation" changes nothing.
 
 ## Briefing
 

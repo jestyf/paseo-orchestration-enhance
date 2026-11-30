@@ -1,21 +1,22 @@
 # paseo-agents
 
 [中文说明](README.zh-CN.md) | English
+
 List the providers, models and agent profiles Paseo has, save profiles from the command line, and get a recommendation for which provider, model, thinking level and mode fits a kind of work.
 
-Profiles live in `~/.paseo/config.json` under `daemon.agentProfiles`. Paseo offers no CLI or MCP tool for writing them; this skill edits that file and reloads the daemon.
+Profiles live in the Paseo config file under `daemon.agentProfiles`. Paseo offers no CLI or MCP tool for writing them; this skill edits that file and reloads the daemon.
 
 For a side-by-side comparison with the other two skills and guidance on which to pick, see [SKILLS.md](../../SKILLS.md).
 
 ## When to use
 
-- "有哪些 agent 和模型能用" → `list`
-- "codex 有哪些模型" → `models codex`
-- "我需要一个用于项目分析的 profile，帮我分析并配置" → `recommend`
-- "加一个 profile 用 codex 的 luna" → `add`
-- "reviewer 改成 max thinking" → `update`
-- "删掉 test-tmp" → `remove`
-- "reviewer 展开成 create_agent 参数" → `show`
+- "Which agents and models are available?" → `list`
+- "Show codex models" → `models codex`
+- "I need a profile for project analysis, recommend and configure one" → `recommend`
+- "Add a profile on codex luna" → `add`
+- "Change reviewer to max thinking" → `update`
+- "Remove test-tmp" → `remove`
+- "Show reviewer as create_agent arguments" → `show`
 
 ## Usage
 
@@ -31,6 +32,8 @@ For a side-by-side comparison with the other two skills and guidance on which to
 
 Plain words work the same way.
 
+See the repository [README.md](../../README.md) for installation.
+
 ## How recommend works
 
 1. **Profile the need.** From the description: reasoning tier (strong, balanced, fast), access (read-only or write), and constraints such as cost or provider preference.
@@ -40,7 +43,7 @@ Plain words work the same way.
 5. **Show the proposal and stop.**
 
 ```text
-Need: 项目分析  →  strong reasoning, read-only
+Need: project analysis  →  strong reasoning, read-only
 
   A. antigravity / gemini-4-carbon    thinking high   mode plan    source: model knowledge
      Strong reasoning tier.
@@ -75,17 +78,15 @@ Reply A–D, or name any provider/model. You can adjust thinking or mode.
 ## How a write works
 
 1. Validate model, mode, thinking and option IDs with `inspect_provider`.
-2. Back up `~/.paseo/config.json`.
+2. Back up the Paseo config file.
 3. Edit `daemon.agentProfiles` only, with a small Python script.
 4. `paseo reload --json` and check `appliedPaths` for `daemon.agentProfiles`. No restart.
 5. Confirm with `list_profiles`, remove the backup. On failure, restore the backup.
 
-See the repository [README.md](../../README.md) for installation.
-
 ## Requirements
 
 - A running Paseo daemon and the `paseo` CLI on `PATH`
-- Write access to `~/.paseo/config.json`
+- Write access to the Paseo config file
 
 ## License
 

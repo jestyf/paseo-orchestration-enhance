@@ -7,7 +7,7 @@ description: >-
   user says "delegate", "hand these tasks to subagents", or invokes
   /paseo-delegate after settling a task split.
 user-invocable: true
-argument-hint: "[--yes] [--worktree] <agent spec> <task>[，<agent spec> <task>…]"
+argument-hint: "[--yes] [--worktree] <agent spec> <task>[，,;； <agent spec> <task>…]"
 ---
 
 # Task Delegation
@@ -30,13 +30,15 @@ Read the **paseo** skill. Call `list_profiles` before choosing any agent. Do not
 | ------------------- | --------------------------------------------------------------------------------------------------- |
 | `--yes`             | Skip the confirmation step. Launch immediately after the documents are written.                      |
 | `--worktree`        | Give every task its own worktree workspace instead of sharing the current one.                       |
-| `使用 X agent 完成 T`   | Task T runs on the profile named X. Materialize it into `create_agent` as described by the paseo skill. |
-| `使用 X 的 M 模型 完成 T` | Task T runs on `provider: "X/M"`. Confirm the model and mode with `inspect_provider` before launch.     |
-| `完成任务 T`           | No agent named. Pick the profile whose `notes` fit the task. There is no default profile. If none fits, use provider discovery and tell the user. |
+| `使用 X agent 完成 T` / `use X agent for T` | Task T runs on the profile named X. Materialize it into `create_agent` as described by the paseo skill. |
+| `使用 X 的 M 模型 完成 T` / `use X model M for T` | Task T runs on `provider: "X/M"`. Confirm the model and mode with `inspect_provider` before launch. |
+| `完成任务 T` / `do task T`       | No agent named. Pick the profile whose `notes` fit the task. There is no default profile. If none fits, use provider discovery and tell the user. |
+
+Both spellings, Chinese and English, are the same syntax.
 
 Profiles come from `list_profiles`. Create one with the **paseo-agents** skill when none fits the work.
 
-Split multiple assignments on `，` `;` `；` or a newline. Each assignment pairs one agent spec with one task.
+Split multiple assignments on `，` `,` `;` `；` or a newline. Each assignment pairs one agent spec with one task.
 
 Task names refer to the split already settled in the main conversation. Map each one to a decided task. If a name matches nothing or matches two tasks, ask; do not guess.
 
@@ -53,6 +55,8 @@ The table above is shorthand. The user may say the same thing in plain words. Pa
 | "登录模块用 codex" / "use codex for login"      | profile by name                              |
 | "注册模块用 claude 的 opus" / "use claude's opus" | `provider: "claude/opus"`                    |
 | Lists several tasks in one sentence            | One assignment per task                      |
+
+The request may come in Chinese or English. Parse either the same way.
 
 When a wording is ambiguous, such as "用快的模型" with several profiles that could fit, ask instead of guessing. A request in natural language does not change the default: still show the dispatch table and wait, unless the user clearly said to skip confirmation.
 

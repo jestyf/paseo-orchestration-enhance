@@ -24,15 +24,15 @@
 /paseo-delegate [--yes] [--worktree] <agent 说明> <任务>[，<agent 说明> <任务>…]
 ```
 
-多个任务用 `，`、`;`、`；` 或换行分隔。
+多个任务用 `，`、`,`、`;`、`；` 或换行分隔。中文和英文写法是同一套语法。
 
 | 参数                       | 作用                                   |
 | -------------------------- | -------------------------------------- |
 | `--yes`                    | 跳过确认，写完文档直接启动             |
 | `--worktree`               | 每个任务一个独立 worktree              |
-| `使用 X agent 完成 T`       | 任务 T 用名为 X 的 agent profile       |
-| `使用 X 的 M 模型 完成 T`   | 任务 T 用 X provider 的 M 模型         |
-| `完成任务 T`               | 不指定 agent，按任务性质挑最合适的 profile |
+| `使用 X agent 完成 T` / `use X agent for T` | 任务 T 用名为 X 的 agent profile       |
+| `使用 X 的 M 模型 完成 T` / `use X model M for T` | 任务 T 用 X provider 的 M 模型         |
+| `完成任务 T` / `do task T` | 不指定 agent，按任务性质挑最合适的 profile |
 
 示例：
 
