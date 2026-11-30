@@ -1,11 +1,12 @@
 # When to use which skill
 
-This repository provides two skills that hand work to Paseo subagents. In both, the parent agent keeps ownership, verifies the result and reports. They differ in task size and in how much preparation precedes the handoff.
+This repository provides three Paseo skills. paseo-delegate and paseo-dispatch hand work to subagents; in both, the parent agent keeps ownership, verifies the result and reports, and they differ in task size and in how much preparation precedes the handoff. paseo-agents manages agent profiles, which the other two call by name.
 
 ## In one sentence
 
 - **paseo-dispatch**: one small task, said on the spot, sent right away.
 - **paseo-delegate**: a set of designed and split development tasks, documented first, then sent.
+- **paseo-agents**: inspect and configure agent profiles, or describe a kind of work and get a model recommendation.
 
 ## Comparison
 
@@ -54,6 +55,24 @@ Example:
 /paseo-delegate --worktree 使用 codex agent 完成登录模块，使用 claude 的 opus 模型 完成注册模块
 ```
 
+## Use paseo-agents when
+
+Prepare a callable agent before delegating.
+
+- See which providers are connected and which models are available
+- Name a provider/model pair so `使用 xxx agent 完成任务` refers to it later
+- Describe a kind of work, such as "project analysis" or "mechanical tasks", and let the skill recommend a model, then write it after confirmation
+- Change the thinking level, mode or notes of a saved profile
+- Give every profile clear notes, because delegate and dispatch select by notes when no agent is named
+
+Example:
+
+```
+/paseo-agents list
+/paseo-agents recommend 项目分析
+/paseo-agents add fast codex gpt-6-luna --thinking medium --notes "Mechanical tasks, cheap and fast"
+```
+
 ## How to choose
 
 1. **Not designed or split yet?** Discuss it in the main conversation first, then use delegate. Dispatch does not split.
@@ -61,6 +80,7 @@ Example:
 3. **Need documents for a detailed design and interfaces?** Delegate. Dispatch has only a briefing.
 4. **Other work depends on this task's output?** Delegate; it handles dependency order.
 5. **None of the above, just a small task?** Dispatch.
+6. **No fitting agent yet, or unsure which model?** Set one up with paseo-agents first, then delegate.
 
 ## Edge cases
 
@@ -69,3 +89,4 @@ Example:
 - **Want dispatch but with confirmation**: dispatch has no confirmation step. Use delegate.
 - **Want to hand off the whole task and step away**: neither. Use paseo-handoff.
 - **Want an opinion only, no code changes**: use paseo-advisor or paseo-committee.
+- **Want to change a profile without the recommendation flow**: use `paseo-agents add` or `update` directly.

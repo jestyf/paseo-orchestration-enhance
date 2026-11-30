@@ -32,7 +32,9 @@ Read the **paseo** skill. Call `list_profiles` before choosing any agent. Do not
 | `--worktree`        | Give every task its own worktree workspace instead of sharing the current one.                       |
 | `使用 X agent 完成 T`   | Task T runs on the profile named X. Materialize it into `create_agent` as described by the paseo skill. |
 | `使用 X 的 M 模型 完成 T` | Task T runs on `provider: "X/M"`. Confirm the model and mode with `inspect_provider` before launch.     |
-| `完成任务 T`           | No agent named. Pick the profile whose `notes` fit the task. If none fits, use provider discovery and tell the user. |
+| `完成任务 T`           | No agent named. Pick the profile whose `notes` fit the task. There is no default profile. If none fits, use provider discovery and tell the user. |
+
+Profiles come from `list_profiles`. Create one with the **paseo-agents** skill when none fits the work.
 
 Split multiple assignments on `，` `;` `；` or a newline. Each assignment pairs one agent spec with one task.
 

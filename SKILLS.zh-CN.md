@@ -1,11 +1,12 @@
-# 两个 skill 的使用场景
+# 三个 skill 的使用场景
 
-本仓库提供两个把工作交给 Paseo subagent 的 skill。它们都由父 agent 保留所有权、验收结果并汇报，区别在于任务的规模和委派前的准备方式。
+本仓库提供三个 Paseo skill。paseo-delegate 和 paseo-dispatch 把工作交给 subagent，都由父 agent 保留所有权、验收结果并汇报，区别在于任务的规模和委派前的准备方式。paseo-agents 管理 agent profile，为前两者提供可按名字调用的 agent。
 
 ## 一句话区分
 
 - **paseo-dispatch**：一件小事，当场说，直接派。
 - **paseo-delegate**：一组已经设计好、拆分好的开发任务，先写文档再派。
+- **paseo-agents**：查看和配置 agent profile，或描述一类工作让它推荐该用哪个模型。
 
 ## 对照表
 
@@ -58,6 +59,26 @@
 
 自然语言：登录模块交给 codex，注册模块用 claude 的 opus，各自开 worktree，不用确认。
 
+## 用 paseo-agents 的场景
+
+在委派之前，先准备好可按名字调用的 agent。
+
+- 想知道当前接入了哪些 provider、哪些模型能用
+- 想给某个 provider/model 组合起个名字，之后 `使用 xxx agent 完成任务` 直接引用
+- 描述一类工作（如"项目分析"、"机械任务"），让 skill 推荐合适的模型并确认后写入
+- 修改已有 profile 的 thinking、mode 或 notes
+- delegate/dispatch 在没指定 agent 时靠 notes 匹配，所以每个 profile 都该有清楚的 notes
+
+示例：
+
+```
+/paseo-agents list
+/paseo-agents recommend 项目分析
+/paseo-agents add fast codex gpt-6-luna --thinking medium --notes "机械任务，便宜快"
+```
+
+自然语言：我需要一个用于项目分析的 profile，帮我分析并配置。
+
 ## 怎么选
 
 1. **任务还没设计、没拆分？** 先在主对话里讨论，定案后用 delegate。dispatch 不负责拆分。
@@ -65,6 +86,7 @@
 3. **需要文档承载详细设计和接口？** delegate。dispatch 只有一段 briefing。
 4. **其它工作依赖这个任务的产出？** delegate，它会处理依赖顺序。
 5. **以上都不是，就是一件小事？** dispatch。
+6. **还没有合适的 agent，或不知道该用哪个模型？** 先用 paseo-agents 配好，再委派。
 
 ## 边界情况
 
@@ -73,3 +95,4 @@
 - **想用 dispatch 但要确认**：dispatch 不支持确认。需要确认就用 delegate。
 - **要把整个任务移交、自己不再管**：两个都不合适，用 paseo-handoff。
 - **只想听意见、不动代码**：用 paseo-advisor 或 paseo-committee。
+- **想改 profile 但不想走推荐流程**：用 `paseo-agents add` 或 `update` 直接指定。
