@@ -4,6 +4,8 @@
 
 profile 存在 `~/.paseo/config.json` 的 `daemon.agentProfiles` 下。Paseo 没有提供写 profile 的 CLI 或 MCP 工具，这个 skill 直接编辑该文件并 reload daemon。
 
+与另外两个 skill 的详细对比和选择方法见 [SKILLS.zh-CN.md](../../SKILLS.zh-CN.md)。
+
 ## 什么时候用
 
 - "有哪些 agent 和模型能用" → `list`
@@ -77,9 +79,7 @@ Reply A–D, or name any provider/model. You can adjust thinking or mode.
 4. `paseo reload --json`，检查 `appliedPaths` 含 `daemon.agentProfiles`。不需要重启。
 5. 用 `list_profiles` 确认，删除备份。失败时恢复备份。
 
-## 安装
-
-把 `paseo-agents` 目录复制或软链接到你的 agent 会读取的 skills 目录，例如 `~/.agents/skills/` 或 `~/.claude/skills/`。
+安装方式见仓库根目录的 [README.zh-CN.md](../../README.zh-CN.md)。
 
 ## 环境要求
 

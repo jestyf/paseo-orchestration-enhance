@@ -16,7 +16,7 @@ For a task that is bigger, or part of a split settled in the main conversation, 
 | Retry              | One round                      | None; parent takes it back |
 | Parallel tasks     | Many                           | One                       |
 
-For a side-by-side comparison with `paseo-delegate` and guidance on which to pick, see [SKILLS.md](../../SKILLS.md).
+For a side-by-side comparison with the other two skills and guidance on which to pick, see [SKILLS.md](../../SKILLS.md).
 
 ## Usage
 
@@ -52,9 +52,7 @@ Dispatch never confirms, so "不用确认" changes nothing. Ambiguous wording st
 3. **Launch.** One subagent, titled `[Dispatch] <task>`, in the current workspace. The parent waits for the notification; no polling.
 4. **Verify and report.** The parent reads the diff and reruns the relevant build or tests. One attempt only; on failure the parent takes the task back. Then it archives the subagent and reports the result and any problem met.
 
-## Install
-
-Copy or symlink the `paseo-dispatch` directory into a skills directory that your agent reads, for example `~/.agents/skills/` or `~/.claude/skills/`.
+See the repository [README.md](../../README.md) for installation.
 
 ## Requirements
 

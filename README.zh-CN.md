@@ -1,86 +1,88 @@
-# paseo-delegate
+# paseo-orchestration-enhance
 
-把已经拆分好的独立开发任务委派给 Paseo subagent。先写共享上下文、设计文档和每任务一份的独立文档，再为每个任务并行启动一个 subagent，并控制传给它的上下文。父 agent 保留对整体任务的所有权，负责验收和整合。
+三个让 Paseo 编排更好用的 skill：agent 配置一次按名字调用，小任务不用仪式直接派出去，已拆分的任务用受控上下文并行交给多个 subagent。
 
-## 什么时候用
+## 三个 skill
 
-在主对话里的设计讨论和任务拆分定案之后使用。这个 skill 不负责设计和拆分，它从拆分方案开始：写文档、委派、验收、整合。
+| Skill            | 做什么                                                                 |
+| ----------------- | ---------------------------------------------------------------------- |
+| `paseo-agents`   | 列出 provider、模型和 profile；保存 profile；为某类工作推荐模型          |
+| `paseo-dispatch` | 把一件小任务用内联 briefing 派给 subagent。不写文档，不用确认            |
+| `paseo-delegate` | 把已拆分的开发任务并行派给 subagent。先写文档，确认后启动                |
 
-和其它 paseo skill 的区别：
+典型顺序：先用 `paseo-agents` 配好 profile，再在 `paseo-dispatch` 或 `paseo-delegate` 里按名字调用。
 
-| Skill             | 用途                                         |
-| ----------------- | -------------------------------------------- |
-| `paseo-delegate`  | 把独立开发任务交给 subagent，父 agent 验收整合 |
-| `paseo-handoff`   | 移交整个任务，放弃所有权                       |
-| `paseo-advisor`  | 找一个 agent 给第二意见，不动手               |
-| `paseo-committee` | 两个 agent 并行分析，产出计划                 |
-
-与 `paseo-dispatch` 的详细对比和选择方法见 [SKILLS.zh-CN.md](SKILLS.zh-CN.md)。
-
-## 用法
-
-```
-/paseo-delegate [--yes] [--worktree] <agent 说明> <任务>[，<agent 说明> <任务>…]
-```
-
-多个任务用 `，`、`;`、`；` 或换行分隔。
-
-| 参数                       | 作用                                   |
-| -------------------------- | -------------------------------------- |
-| `--yes`                    | 跳过确认，写完文档直接启动             |
-| `--worktree`               | 每个任务一个独立 worktree              |
-| `使用 X agent 完成 T`       | 任务 T 用名为 X 的 agent profile       |
-| `使用 X 的 M 模型 完成 T`   | 任务 T 用 X provider 的 M 模型         |
-| `完成任务 T`               | 不指定 agent，按任务性质挑最合适的 profile |
-
-示例：
-
-```
-/paseo-delegate --worktree 使用 codex agent 完成登录模块，使用 claude 的 opus 模型 完成注册模块
-```
-
-### 自然语言
-
-参数只是速记法，同样的意思用自然语言说也可以：
-
-> 把登录模块交给 codex，注册模块用 claude 的 opus，各自开 worktree，不用确认直接开始。
-
-有歧义时 skill 会先问。自然语言不改变默认行为：除非明确说了不用确认，否则仍会展示调度表等你确认。
-
-## 工作流程
-
-1. **解析。** 读 paseo skill，调 `list_profiles`，把请求解析成调度表：任务、agent、落点、依赖。
-2. **写文档**到 `<tmp>/<项目名>/delegate-task/`：`shared/context.md`、`shared/design.md`，以及每个任务一份 `tasks/NN-<slug>.md`。决策进、讨论不进；路径优于粘贴。
-3. **确认。** 展示调度表并等待。`--yes` 跳过这一步。
-4. **启动。** 每个任务一个 subagent，标题 `[Delegate] <任务>`，启动 prompt 很薄，只指向文档。互相独立的任务并行启动；有依赖的任务等上游任务验收通过后再启动。
-5. **协调。** 不轮询。权限请求转给用户。subagent 缺上下文时只补缺的那一块。
-6. **验收。** 父 agent 自己读 diff、复跑构建和测试。失败只重试一轮，再失败就把任务收回来自己做。
-7. **整合和汇报。** 合并 worktree 分支，跑整体验证，归档 subagent，汇报每个任务的状态以及执行过程中遇到的全部问题。
-
-## 文档
-
-```text
-<tmp>/<项目名>/delegate-task/
-  shared/
-    context.md      项目背景、约定、构建和测试命令
-    design.md       总体设计、任务间冻结接口、依赖图
-  tasks/
-    01-<slug>.md    每个任务一份
-    02-<slug>.md
-```
-
-每份任务文档包含：Objective、Background、Design、Interfaces (frozen)、References、Scope (In / Out)、Workflow、Deliverables、Acceptance、Report back。
-
-subagent 只读 `shared/` 和自己那一份任务文档，不读其它任务的文档。
+详细对比和选择方法见 [SKILLS.zh-CN.md](SKILLS.zh-CN.md)。
 
 ## 安装
 
-把 `paseo-delegate` 目录复制或软链接到你的 agent 会读取的 skills 目录，例如 `~/.agents/skills/` 或 `~/.claude/skills/`。
+克隆仓库，把每个 skill 目录复制或软链接到你的 agent 会读取的 skills 目录。
+
+```bash
+git clone <repository-url> paseo-orchestration-enhance
+cd paseo-orchestration-enhance
+```
+
+复制：
+
+```bash
+mkdir -p ~/.agents/skills
+cp -R skills/paseo-agents skills/paseo-dispatch skills/paseo-delegate ~/.agents/skills/
+```
+
+或者软链接，这样 `git pull` 之后 skill 直接生效：
+
+```bash
+mkdir -p ~/.agents/skills
+for s in paseo-agents paseo-dispatch paseo-delegate; do
+  ln -s "$PWD/skills/$s" ~/.agents/skills/$s
+done
+```
+
+如果 agent 读取的是 `~/.claude/skills/`，换那个路径再执行一遍。每个 skill 就是一个目录加一个 `SKILL.md`；两个 README 是可选的，只给人看。
+
+验证：让 agent 列出它的 skills，或者直接运行：
+
+```
+/paseo-agents list
+```
+
+## 快速开始
+
+```
+/paseo-agents recommend 项目分析
+```
+
+给出 3–4 个 provider/model 组合，附 thinking 等级和 mode。你选一个，它保存为 profile。
+
+```
+/paseo-dispatch 使用 reviewer agent 检查 src/auth 的改动有没有问题
+```
+
+把一件小任务连同简短 briefing 派给 `reviewer` 这个 profile。
+
+```
+/paseo-delegate --worktree 使用 codex-worker 完成登录模块，使用 reviewer 完成注册模块
+```
+
+写共享上下文、设计文档和每任务一份的文档，展示调度表，确认后两个任务同时启动。自然语言也可以："登录模块交给 codex-worker，注册模块用 reviewer，各自开 worktree"。
 
 ## 环境要求
 
-- 运行中的 Paseo daemon，且 paseo MCP 工具可用
-- 至少配置了一个 agent profile，或有可用的 provider
+- 运行中的 Paseo daemon，且 agent 能使用 Paseo 的 MCP 工具
+- `paseo-agents` 需要 `paseo` CLI 在 `PATH` 上，改完 profile 后 reload daemon
+- `paseo-agents` 需要 Paseo 配置文件的写权限
+
+## 目录结构
+
+```
+skills/
+  paseo-agents/     SKILL.md, README.md, README.zh-CN.md
+  paseo-dispatch/   SKILL.md, README.md, README.zh-CN.md
+  paseo-delegate/   SKILL.md, README.md, README.zh-CN.md
+SKILLS.md           什么时候用哪个 skill
+SKILLS.zh-CN.md
+```
 
 ## 许可证
 

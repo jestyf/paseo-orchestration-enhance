@@ -70,7 +70,7 @@ Write the documents before any agent is created.
     02-<slug>.md
 ```
 
-`<tmp>` is the system temporary directory (`/tmp/opencode` when it exists). `<project>` is the name of the current directory. One directory per project; on a later invocation, read the highest existing number in `tasks/` and continue from there. Rewrite `shared/` to reflect the current design.
+`<tmp>` is the system temporary directory. `<project>` is the name of the current directory. One directory per project; on a later invocation, read the highest existing number in `tasks/` and continue from there. Rewrite `shared/` to reflect the current design.
 
 Keep the directory outside the repository. Files that are not committed on the base branch are invisible inside a worktree.
 

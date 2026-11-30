@@ -16,7 +16,7 @@
 | 重试               | 一轮                       | 无，父 agent 收回自己做      |
 | 并行任务数         | 多个                       | 一个                        |
 
-与 `paseo-delegate` 的详细对比和选择方法见 [SKILLS.zh-CN.md](../../SKILLS.zh-CN.md)。
+与另外两个 skill 的详细对比和选择方法见 [SKILLS.zh-CN.md](../../SKILLS.zh-CN.md)。
 
 ## 用法
 
@@ -52,9 +52,7 @@ dispatch 本来就不确认，所以"不用确认"没有额外效果。有歧义
 3. **启动。** 一个 subagent，标题 `[Dispatch] <任务>`，在当前 workspace。父 agent 等通知，不轮询。
 4. **验收和汇报。** 父 agent 读 diff、复跑相关的构建或测试。只试一次，失败就收回自己做。然后归档 subagent，汇报结果和执行中遇到的问题。
 
-## 安装
-
-把 `paseo-dispatch` 目录复制或软链接到你的 agent 会读取的 skills 目录，例如 `~/.agents/skills/` 或 `~/.claude/skills/`。
+安装方式见仓库根目录的 [README.zh-CN.md](../../README.zh-CN.md)。
 
 ## 环境要求
 

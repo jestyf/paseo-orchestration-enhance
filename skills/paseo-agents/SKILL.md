@@ -29,7 +29,7 @@ A profile entry:
 }
 ```
 
-`model` is the model ID without the provider prefix. Under `opencode` it keeps its own prefix, such as `didi/glm-5.4-nexus`. `options` holds provider-specific feature values; `list_profiles` returns them as `featureValues`, and they go to `create_agent` as `settings.features`.
+`model` is the model ID without the provider prefix. Some providers keep a namespace segment of their own, such as `<vendor>/<model>` under `opencode`; copy it exactly as `list_models` returns it, minus the provider prefix. `options` holds provider-specific feature values; `list_profiles` returns them as `featureValues`, and they go to `create_agent` as `settings.features`.
 
 `notes` is selection guidance for other skills. paseo-delegate and paseo-dispatch read it when no agent is named. Write it as the kind of work the profile is for, not as a description of the model.
 
@@ -107,6 +107,8 @@ By the nature of the task:
 When a provider has no read-only mode, use its default mode and mark the candidate "not strictly read-only".
 
 ### 5. Show the proposal and stop
+
+Example shape. Replace every row with candidates from the current catalog.
 
 ```text
 Need: 项目分析  →  strong reasoning, read-only

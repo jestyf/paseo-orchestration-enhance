@@ -4,6 +4,8 @@ List the providers, models and agent profiles Paseo has, save profiles from the 
 
 Profiles live in `~/.paseo/config.json` under `daemon.agentProfiles`. Paseo offers no CLI or MCP tool for writing them; this skill edits that file and reloads the daemon.
 
+For a side-by-side comparison with the other two skills and guidance on which to pick, see [SKILLS.md](../../SKILLS.md).
+
 ## When to use
 
 - "有哪些 agent 和模型能用" → `list`
@@ -77,9 +79,7 @@ Reply A–D, or name any provider/model. You can adjust thinking or mode.
 4. `paseo reload --json` and check `appliedPaths` for `daemon.agentProfiles`. No restart.
 5. Confirm with `list_profiles`, remove the backup. On failure, restore the backup.
 
-## Install
-
-Copy or symlink the `paseo-agents` directory into a skills directory that your agent reads, for example `~/.agents/skills/` or `~/.claude/skills/`.
+See the repository [README.md](../../README.md) for installation.
 
 ## Requirements
 
